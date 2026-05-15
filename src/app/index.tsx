@@ -1,61 +1,41 @@
 import React from "react";
-import { FlatList, View } from "react-native";
-import { useTaskManager } from "../hooks/useTaskManager";
-import TaskHeader from "../../components/TaskHeader";
-import TaskInput from "../../components/TaskInput";
-import TaskItem from "../../components/TaskItem";
-import EmptyState from "../../components/EmptyState";
-import ActionButtons from "../../components/ActionButtons";
-import TaskStats from "../../components/TaskStats";
+import { View } from "react-native";
+import { useCart } from "../hooks/useCart";
+import { products } from "../utils/productData";
+import ShopHeader from "../../components/ecommerce/ShopHeader";
+import ProductList from "../../components/ecommerce/ProductList";
+import CartDisplay from "../../components/ecommerce/CartDisplay";
 
-export default function Index() {
+export default function Shop() {
   const {
-    task,
-    setTask,
-    storedTasks,
-    addTask,
-    toggleTask,
-    deleteTask,
-    completeAllTask,
-    deleteCompletedTasks,
-    clearAll,
-    totalTasks,
-    completedTasks,
-    pendingTasks,
-  } = useTaskManager();
+    cartItems,
+    isCartVisible,
+    addToCart,
+    increaseQuantity,
+    decreaseQuantity,
+    removeFromCart,
+    clearCart,
+    toggleCart,
+    totalItems,
+    totalPrice,
+  } = useCart();
 
   return (
-    <View className="flex-1 items-center justify-start bg-[#F7F7F7]">
-      <TaskHeader />
+    <View className="flex-1 bg-[#F7F7F7]">
+      <ShopHeader totalItems={totalItems} onCartPress={toggleCart} />
 
-      <TaskInput task={task} setTask={setTask} onAdd={addTask} />
+      <ProductList products={products} onAddToCart={addToCart} />
 
-      <View className="w-[90%] flex-1 bg-white rounded-xl border border-gray-200 overflow-hidden mb-3">
-        <FlatList
-          className="flex-1"
-          data={storedTasks}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => (
-            <TaskItem
-              item={item}
-              onToggle={toggleTask}
-              onDelete={deleteTask}
-            />
-          )}
-          ListEmptyComponent={<EmptyState />}
-        />
-      </View>
-
-      <ActionButtons
-        onCompleteAll={completeAllTask}
-        onClearCompleted={deleteCompletedTasks}
-        onClearAll={clearAll}
-      />
-
-      <TaskStats
-        pendingTasks={pendingTasks}
-        completedTasks={completedTasks}
-        totalTasks={totalTasks}
+      <CartDisplay
+        visible={isCartVisible}
+        cartItems={cartItems}
+        totalPrice={totalPrice}
+        totalItems={totalItems}
+        onClose={toggleCart}
+        onIncrease={increaseQuantity}
+        onDecrease={decreaseQuantity}
+        onRemove={removeFromCart}
+        onClear={clearCart}
       />
     </View>
   );
